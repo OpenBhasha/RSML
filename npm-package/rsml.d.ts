@@ -26,7 +26,12 @@ export type RSMLAnnotatorOptions = {
   accents?: Record<string, string>;
 };
 
+export type Tagset = Vocabulary;
+
 declare class RSMLAnnotator {
+  static tagCategories(): Category[];
+  static getDefaultTagset(): Tagset;
+  static setDefaultTagset(tagset: Partial<Tagset>): void;
   constructor(options: RSMLAnnotatorOptions);
   readonly opts: Vocabulary & {
     textarea: HTMLTextAreaElement | string;
@@ -40,6 +45,10 @@ declare class RSMLAnnotator {
   redo(): boolean | undefined;
   add(category: Category, value: string, label?: string): boolean;
   remove(category: Category, value: string): boolean;
+  getTagset(): Tagset;
+  setTagset(tagset: Partial<Tagset>): void;
+  updateTagset(changes: Partial<Tagset>): void;
+  resetTagset(): void;
   setRenderMode(mode: RenderMode): void;
   setHideDisfluencies(hide: boolean): void;
   setPreferredLanguage(code: string | null): void;
