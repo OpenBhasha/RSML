@@ -2038,12 +2038,30 @@ cursor: pointer;
       if (this.opts.disableCodeMirror) return;
       const V = "6";
       const [stateMod, viewMod, commandsMod, autocompleteMod, languageMod, searchMod] = await Promise.all([
-        import(`https://esm.sh/@codemirror/state@${V}`),
-        import(`https://esm.sh/@codemirror/view@${V}`),
-        import(`https://esm.sh/@codemirror/commands@${V}`),
-        import(`https://esm.sh/@codemirror/autocomplete@${V}`),
-        import(`https://esm.sh/@codemirror/language@${V}`),
-        import(`https://esm.sh/@codemirror/search@${V}`)
+        import(
+          /* webpackIgnore: true */
+          `https://esm.sh/@codemirror/state@${V}`
+        ),
+        import(
+          /* webpackIgnore: true */
+          `https://esm.sh/@codemirror/view@${V}`
+        ),
+        import(
+          /* webpackIgnore: true */
+          `https://esm.sh/@codemirror/commands@${V}`
+        ),
+        import(
+          /* webpackIgnore: true */
+          `https://esm.sh/@codemirror/autocomplete@${V}`
+        ),
+        import(
+          /* webpackIgnore: true */
+          `https://esm.sh/@codemirror/language@${V}`
+        ),
+        import(
+          /* webpackIgnore: true */
+          `https://esm.sh/@codemirror/search@${V}`
+        )
       ]);
       this._cm = {
         state: stateMod,
